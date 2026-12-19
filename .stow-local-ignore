@@ -1,0 +1,23 @@
+# Al definir este archivo, stow deja de usar su lista por defecto:
+# por eso se repiten aqui los ignores estandar.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Propios
+^/\.stow-local-ignore
+.*\.uf2
+.*\.bak
