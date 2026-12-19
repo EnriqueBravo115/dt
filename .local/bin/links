@@ -1,0 +1,16 @@
+#!/bin/sh
+# Escoge un link de ~/dx/notes/config/links/<archivo> con wofi y lo escribe
+# en la ventana enfocada (equivalente Wayland de xdotool type + dmenu).
+# Uso: links Links1.md
+file="$HOME/dx/notes/config/links/$1"
+[ -f "$file" ] || { notify-send "links" "No existe: $file" 2>/dev/null; exit 1; }
+
+sel=$(grep -v -e '^#' -e '^$' "$file" | wofi --dmenu -i -L 50 -p links | cut -d' ' -f1)
+[ -n "$sel" ] || exit 0
+
+sleep 0.1   # deja que el foco vuelva a la ventana antes de escribir
+if command -v wtype >/dev/null; then
+    wtype -- "$sel"
+else
+    printf '%s' "$sel" | wl-copy
+fi

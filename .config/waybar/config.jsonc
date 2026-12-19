@@ -7,7 +7,8 @@
     "margin-bottom": -15,
     "modules-left": [
         "hyprland/workspaces",
-        "mpd",
+        "group/music",
+        "custom/mpd-stopped",
     ],
     "modules-center": [
         "clock",
@@ -25,18 +26,48 @@
          "disable-scroll": false,
          "all-outputs": false,
          "warp-on-scroll": false,
+         "cursor": 60,
          "format": ""
      },
     "tray": {
         "spacing": 10,
     },
+    // Un solo recuadro (#music en style.css):
+    // carátula | artista - canción tiempo | barras de sonido | iconos de estado/modo
+    "group/music": {
+        "orientation": "horizontal",
+        "modules": ["image#cover", "mpd", "image#cava", "mpd#icons", "custom/cava"]
+    },
+    // Solo arranca el dibujante de barras (no imprime nada, queda oculto);
+    // Waybar lo detiene al cerrarse
+    "custom/cava": {
+        "exec": "~/.config/waybar/scripts/cava-bars.py",
+        "tooltip": false
+    },
+    // Barras redondeadas: PNG de 40x21 que cava-bars.py redibuja ~30 veces/seg
+    "image#cava": {
+        "path": "/run/user/1000/waybar-cava/bars.png",
+        "size": 40,
+        "interval": 0.033,
+        "tooltip": false,
+        "on-click": "mpc toggle",
+        "on-click-right": "ghostty -e ncmpcpp"
+    },
+    "image#cover": {
+        "exec": "~/.config/waybar/scripts/mpd-cover.sh",
+        "size": 21,
+        "interval": 1,
+        "tooltip": false,
+        "on-click": "mpc toggle",
+        "on-click-right": "ghostty -e ncmpcpp"
+    },
     "mpd": {
         "server": "127.0.0.1",
         "port": 6600,
         "interval": 1,
-        "format": "{artist} - {title} {elapsedTime:%M:%S}/{totalTime:%M:%S} <span color=\"#000000\">{stateIcon}</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}",
-        "format-paused": "{artist} - {title} {elapsedTime:%M:%S}/{totalTime:%M:%S} <span color=\"#000000\">{stateIcon}</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}",
-        "format-stopped": "Detenido <span color=\"#000000\">󰓛</span>",
+        "format": "{artist} - {title} {elapsedTime:%M:%S}/{totalTime:%M:%S}",
+        "format-paused": "{artist} - {title} {elapsedTime:%M:%S}/{totalTime:%M:%S}",
+        "format-stopped": "",
         "format-disconnected": "MPD <span color=\"#000000\">󰝛</span>",
         "artist-len": 20,
         "title-len": 30,
@@ -51,10 +82,40 @@
         "tooltip-format": "{title}\n{artist} — {album}\n{elapsedTime:%M:%S} / {totalTime:%M:%S}  ·  {songPosition}/{queueLength}",
         "tooltip-format-disconnected": "MPD desconectado",
         "on-click": "mpc toggle",
-        "on-click-right": "kitty -e ncmpcpp",
+        "on-click-right": "ghostty -e ncmpcpp",
         "on-click-middle": "mpc stop",
         "on-scroll-up": "mpc prev",
         "on-scroll-down": "mpc next"
+    },
+    // Segunda instancia de mpd solo con los iconos, para que las barras queden
+    // entre el tiempo y estos iconos
+    "mpd#icons": {
+        "server": "127.0.0.1",
+        "port": 6600,
+        "format": "<span color=\"#000000\">{stateIcon}</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}",
+        "format-paused": "<span color=\"#000000\">{stateIcon}</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}",
+        "format-stopped": "",
+        "format-disconnected": "",
+        "state-icons": {
+            "playing": "",
+            "paused": ""
+        },
+        "consume-icons": { "on": "󰮯 " },
+        "random-icons": { "on": "󰒝 ", "off": "󰒞 " },
+        "repeat-icons": { "on": "󰑖 " },
+        "single-icons": { "on": "󰑘 " },
+        "tooltip-format": "{title}\n{artist} — {album}\n{elapsedTime:%M:%S} / {totalTime:%M:%S}  ·  {songPosition}/{queueLength}",
+        "on-click": "mpc toggle",
+        "on-click-right": "ghostty -e ncmpcpp",
+        "on-click-middle": "mpc stop",
+        "on-scroll-up": "mpc prev",
+        "on-scroll-down": "mpc next"
+    },
+    "custom/mpd-stopped": {
+        "exec": "~/.config/waybar/scripts/mpd-stopped.sh",
+        "return-type": "json",
+        "on-click": "mpc play",
+        "on-click-right": "ghostty -e ncmpcpp"
     },
     "clock": {
         "format-alt": "{:%d-%m-%Y}"
