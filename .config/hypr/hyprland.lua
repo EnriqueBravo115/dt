@@ -36,11 +36,12 @@ local menu        = "wofi --show drun"
 hl.on("hyprland.start", function()
     hl.exec_cmd("mako")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("swww-daemon --format xrgb")
+    hl.exec_cmd("swayosd-server --top-margin 0.5")
+    hl.exec_cmd("awww-daemon --no-cache")
     hl.exec_cmd("hyprsunset")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("swww img /home/nullboy/wl/ --transition-type=none")
+    hl.exec_cmd("until awww query >/dev/null 2>&1; do sleep 0.1; done; awww img ~/wl/black.jpg --transition-type none")
 end)
 
 -------------------------------
@@ -49,6 +50,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -62,7 +64,7 @@ hl.config({
         border_size = 3,
 
         col = {
-            active_border   = "rgba(8FBCBBff)",
+            active_border   = "rgba(A2A6F2ff)",
             inactive_border = "rgba(595959aa)",
         },
 
@@ -72,7 +74,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 0,
         rounding_power = 10,
 
         active_opacity   = 1.0,
@@ -111,7 +113,7 @@ hl.config({
     },
 
     input = {
-        kb_layout  = "latam",
+        kb_layout  = "us",
         kb_variant = "",
         kb_model   = "",
         kb_options = "",
@@ -224,12 +226,12 @@ hl.bind(key("mouse_up"),   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(key("mouse:272"), hl.dsp.window.drag(),   { mouse = true })
 hl.bind(key("mouse:273"), hl.dsp.window.resize(), { mouse = true })
 
--- Volumen y brillo
-hl.bind(key("F8"), exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind(key("F6"), exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind(key("F7"), exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   exec("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", exec("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+-- Volumen y brillo (SwayOSD muestra la barra en pantalla)
+hl.bind(key("F8"), exec("swayosd-client --output-volume +5 --max-volume 100"), { locked = true, repeating = true })
+hl.bind(key("F6"), exec("swayosd-client --output-volume -5"),                  { locked = true, repeating = true })
+hl.bind(key("F7"), exec("swayosd-client --output-volume mute-toggle"),         { locked = true })
+hl.bind("XF86MonBrightnessUp",   exec("swayosd-client --brightness +5"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", exec("swayosd-client --brightness -5"), { locked = true, repeating = true })
 
 -- playerctl
 hl.bind("XF86AudioNext",  exec("playerctl next"),       { locked = true })
@@ -241,11 +243,11 @@ hl.bind("XF86AudioPrev",  exec("playerctl previous"),   { locked = true })
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
-hl.window_rule({
-    name    = "emacs-opacity",
-    match   = { class = "^(Emacs)$" },
-    opacity = "0.85 0.85",
-})
+-- hl.window_rule({
+--     name    = "emacs-opacity",
+--     match   = { class = "^(Emacs)$" },
+--     opacity = "0.85 0.85",
+-- })
 
 hl.window_rule({
     name    = "zathura-opacity",

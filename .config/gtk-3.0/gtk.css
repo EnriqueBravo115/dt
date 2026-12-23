@@ -1,0 +1,215 @@
+/* Tema Horizon para Nemo. Todo cuelga de .nemo-window para no afectar a las
+   demás apps GTK3 (Waybar, pavucontrol...), salvo los menús del final. */
+
+@define-color hz_bg      #1C1E26;
+@define-color hz_bg_alt  #232530;
+@define-color hz_sel     #2E303E;
+@define-color hz_muted   #6C6F93;
+@define-color hz_fg      #D5D8DA;
+@define-color hz_accent  #A2A6F2;
+@define-color hz_orange  #F09383;
+@define-color hz_red     #E95678;
+
+.nemo-window,
+.nemo-window .view,
+.nemo-window .nemo-window-pane,
+.nemo-window treeview.view,
+.nemo-window notebook > stack {
+    background-color: @hz_bg;
+    color: @hz_fg;
+}
+
+/* Barras: menú, herramientas, estado, pestañas */
+.nemo-window menubar,
+.nemo-window toolbar,
+.nemo-window .toolbar,
+.nemo-window .primary-toolbar,
+.nemo-window statusbar,
+.nemo-window notebook > header {
+    background-color: @hz_bg_alt;
+    background-image: none;
+    border-color: @hz_sel;
+    box-shadow: none;
+    color: @hz_fg;
+}
+
+.nemo-window menubar > menuitem:hover {
+    color: @hz_orange;
+    box-shadow: inset 0 -2px @hz_orange;
+}
+
+/* Panel lateral */
+.nemo-window .sidebar,
+.nemo-window .sidebar .view,
+.nemo-window .sidebar treeview.view,
+.nemo-window .places-treeview {
+    background-color: @hz_bg_alt;
+    color: @hz_fg;
+}
+
+.nemo-window paned > separator {
+    background-color: @hz_sel;
+    background-image: none;
+}
+
+/* Botones y barra de ruta */
+.nemo-window button {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: @hz_fg;
+}
+
+.nemo-window button:hover {
+    background-color: @hz_sel;
+    color: @hz_orange;
+}
+
+.nemo-window button:checked,
+.nemo-window button:active {
+    background-color: @hz_sel;
+    color: @hz_accent;
+}
+
+.nemo-window button:disabled {
+    color: @hz_muted;
+}
+
+/* Campos de texto */
+.nemo-window entry {
+    background-color: @hz_bg;
+    background-image: none;
+    border-color: @hz_sel;
+    border-radius: 0;
+    box-shadow: none;
+    color: @hz_fg;
+    caret-color: @hz_orange;
+}
+
+.nemo-window entry:focus {
+    border-color: @hz_accent;
+}
+
+/* Cabeceras de la vista de lista */
+.nemo-window treeview.view header button {
+    background-color: @hz_bg_alt;
+    border-color: @hz_sel;
+    color: @hz_muted;
+}
+
+.nemo-window treeview.view header button:hover {
+    color: @hz_orange;
+}
+
+/* Pestañas */
+.nemo-window notebook > header tab {
+    background-color: transparent;
+    background-image: none;
+    color: @hz_muted;
+}
+
+.nemo-window notebook > header tab:checked {
+    color: @hz_fg;
+    box-shadow: inset 0 -2px @hz_accent;
+}
+
+/* Barras de desplazamiento */
+.nemo-window scrollbar {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.nemo-window scrollbar slider {
+    background-color: @hz_muted;
+}
+
+.nemo-window scrollbar slider:hover {
+    background-color: @hz_accent;
+}
+
+.nemo-window rubberband,
+.nemo-window .rubberband {
+    background-color: alpha(@hz_accent, 0.25);
+    border: 1px solid @hz_accent;
+}
+
+/* Selección: al final para ganar a las reglas anteriores */
+.nemo-window .view:selected,
+.nemo-window treeview.view:selected,
+.nemo-window .places-treeview:selected,
+.nemo-window entry selection {
+    background-color: @hz_accent;
+    color: @hz_bg;
+}
+
+/* Barra de espacio usado bajo cada disco del panel lateral */
+.nemo-window .places-treeview {
+    -NemoPlacesTreeView-disk-full-bg-color: @hz_sel;
+    -NemoPlacesTreeView-disk-full-fg-color: @hz_orange;
+}
+
+/* Control de zoom de la barra de estado */
+.nemo-window scale trough {
+    background-color: @hz_sel;
+    border-color: @hz_sel;
+}
+
+.nemo-window scale highlight {
+    background-color: @hz_accent;
+    border-color: @hz_accent;
+}
+
+.nemo-window scale slider {
+    background-color: @hz_fg;
+    background-image: none;
+    border-color: @hz_sel;
+}
+
+/* Menús desplegables y contextuales de TODAS las apps GTK3: GTK los abre como
+   ventanas aparte y no se pueden limitar a Nemo */
+menu,
+.menu,
+.context-menu {
+    background-color: @hz_bg_alt;
+    background-image: none;
+    border: 1px solid @hz_muted;
+    border-radius: 0;
+    color: @hz_fg;
+}
+
+menu > menuitem,
+.menu > menuitem,
+.context-menu > menuitem {
+    color: @hz_fg;
+}
+
+menu > menuitem:hover,
+.menu > menuitem:hover,
+.context-menu > menuitem:hover {
+    background-color: @hz_sel;
+    background-image: none;
+    color: @hz_orange;
+}
+
+menu > menuitem:disabled,
+.menu > menuitem:disabled,
+.context-menu > menuitem:disabled {
+    background-color: transparent;
+    color: @hz_muted;
+}
+
+menu > menuitem accelerator,
+.menu > menuitem accelerator,
+.context-menu > menuitem accelerator {
+    color: @hz_muted;
+}
+
+menu separator,
+.menu separator,
+.context-menu separator {
+    background-color: @hz_sel;
+}

@@ -1,0 +1,55 @@
+/* Tema Horizon */
+* {
+    font-family: "Iosevka Nerd Font";
+    font-size: 20px;
+}
+
+window {
+    background-color: #232530;
+    border: 3px solid #A2A6F2;
+    border-radius: 0;
+    color: #D5D8DA;
+}
+
+#outer-box {
+    padding: 12px;
+}
+
+#input {
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    background-color: #1C1E26;
+    background-image: none;
+    border: 1px solid #6C6F93;
+    border-radius: 0;
+    box-shadow: none;
+    color: #D5D8DA;
+    caret-color: #F09383;
+}
+
+#input:focus {
+    border-color: #A2A6F2;
+}
+
+#scroll,
+#inner-box {
+    background-color: transparent;
+}
+
+#entry {
+    padding: 6px 10px;
+    border-radius: 0;
+    outline: none;
+}
+
+#entry:selected {
+    background-color: #2E303E;
+}
+
+#text {
+    color: #D5D8DA;
+}
+
+#text:selected {
+    color: #F09383;
+}

@@ -1,0 +1,37 @@
+window#osd {
+  border-radius: 999px;
+  border: none;
+  background: #232530; }
+  window#osd #container {
+    margin: 16px; }
+  window#osd image,
+  window#osd label {
+    color: #D5D8DA; }
+  window#osd progressbar:disabled,
+  window#osd image:disabled {
+    opacity: 0.5; }
+  window#osd progressbar,
+  window#osd segmentedprogress {
+    min-height: 14px;
+    border-radius: 999px;
+    background: transparent;
+    border: none; }
+  window#osd trough,
+  window#osd segment {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: #2E303E; }
+  window#osd progress,
+  window#osd segment.active {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: #A2A6F2; }
+  window#osd segment {
+    margin-left: 8px; }
+    window#osd segment:first-child {
+      margin-left: 0; }
+window#osd label {
+  font-size: 18px;
+  font-weight: bold; }

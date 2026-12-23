@@ -1,14 +1,12 @@
 {
     "height": 43,
     "spacing": 20,
-    "margin-top": 15,
+    "margin-top": 25,
     "margin-left": 25,
     "margin-right": 25,
-    "margin-bottom": -15,
+    "margin-bottom": 0,
     "modules-left": [
         "hyprland/workspaces",
-        "group/music",
-        "custom/mpd-stopped",
     ],
     "modules-center": [
         "clock",
@@ -24,140 +22,69 @@
     ],
      "hyprland/workspaces": {
          "disable-scroll": false,
+         "enable-bar-scroll": true,
          "all-outputs": false,
          "warp-on-scroll": false,
          "cursor": 60,
          "format": ""
      },
     "tray": {
-        "spacing": 10,
-    },
-    // Un solo recuadro (#music en style.css):
-    // carátula | artista - canción tiempo | barras de sonido | iconos de estado/modo
-    "group/music": {
-        "orientation": "horizontal",
-        "modules": ["image#cover", "mpd", "image#cava", "mpd#icons", "custom/cava"]
-    },
-    // Solo arranca el dibujante de barras (no imprime nada, queda oculto);
-    // Waybar lo detiene al cerrarse
-    "custom/cava": {
-        "exec": "~/.config/waybar/scripts/cava-bars.py",
-        "tooltip": false
-    },
-    // Barras redondeadas: PNG de 40x21 que cava-bars.py redibuja ~30 veces/seg
-    "image#cava": {
-        "path": "/run/user/1000/waybar-cava/bars.png",
-        "size": 40,
-        "interval": 0.033,
-        "tooltip": false,
-        "on-click": "mpc toggle",
-        "on-click-right": "ghostty -e ncmpcpp"
-    },
-    "image#cover": {
-        "exec": "~/.config/waybar/scripts/mpd-cover.sh",
-        "size": 21,
-        "interval": 1,
-        "tooltip": false,
-        "on-click": "mpc toggle",
-        "on-click-right": "ghostty -e ncmpcpp"
-    },
-    "mpd": {
-        "server": "127.0.0.1",
-        "port": 6600,
-        "interval": 1,
-        "format": "{artist} - {title} {elapsedTime:%M:%S}/{totalTime:%M:%S}",
-        "format-paused": "{artist} - {title} {elapsedTime:%M:%S}/{totalTime:%M:%S}",
-        "format-stopped": "",
-        "format-disconnected": "MPD <span color=\"#000000\">󰝛</span>",
-        "artist-len": 20,
-        "title-len": 30,
-        "state-icons": {
-            "playing": "",
-            "paused": ""
-        },
-        "consume-icons": { "on": "󰮯 " },
-        "random-icons": { "on": "󰒝 ", "off": "󰒞 " },
-        "repeat-icons": { "on": "󰑖 " },
-        "single-icons": { "on": "󰑘 " },
-        "tooltip-format": "{title}\n{artist} — {album}\n{elapsedTime:%M:%S} / {totalTime:%M:%S}  ·  {songPosition}/{queueLength}",
-        "tooltip-format-disconnected": "MPD desconectado",
-        "on-click": "mpc toggle",
-        "on-click-right": "ghostty -e ncmpcpp",
-        "on-click-middle": "mpc stop",
-        "on-scroll-up": "mpc prev",
-        "on-scroll-down": "mpc next"
-    },
-    // Segunda instancia de mpd solo con los iconos, para que las barras queden
-    // entre el tiempo y estos iconos
-    "mpd#icons": {
-        "server": "127.0.0.1",
-        "port": 6600,
-        "format": "<span color=\"#000000\">{stateIcon}</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}",
-        "format-paused": "<span color=\"#000000\">{stateIcon}</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}",
-        "format-stopped": "",
-        "format-disconnected": "",
-        "state-icons": {
-            "playing": "",
-            "paused": ""
-        },
-        "consume-icons": { "on": "󰮯 " },
-        "random-icons": { "on": "󰒝 ", "off": "󰒞 " },
-        "repeat-icons": { "on": "󰑖 " },
-        "single-icons": { "on": "󰑘 " },
-        "tooltip-format": "{title}\n{artist} — {album}\n{elapsedTime:%M:%S} / {totalTime:%M:%S}  ·  {songPosition}/{queueLength}",
-        "on-click": "mpc toggle",
-        "on-click-right": "ghostty -e ncmpcpp",
-        "on-click-middle": "mpc stop",
-        "on-scroll-up": "mpc prev",
-        "on-scroll-down": "mpc next"
-    },
-    "custom/mpd-stopped": {
-        "exec": "~/.config/waybar/scripts/mpd-stopped.sh",
-        "return-type": "json",
-        "on-click": "mpc play",
-        "on-click-right": "ghostty -e ncmpcpp"
+        "cursor": true,
+        "spacing": 14,
     },
     "clock": {
+        "cursor": true,
+        // el reloj captura el scroll: se le pasa a mano el cambio de workspace
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
         "format-alt": "{:%d-%m-%Y}"
     },
     "cpu": {
-        "format": "{usage}% <span color=\"#000000\"> </span>",
+        "cursor": true,
+        "format": "{usage}% <span color=\"#59E1E3\"> </span>",
         "tooltip": true,
         "interval": 1,
     },
     "temperature": {
+        "cursor": true,
         // k10temp Tctl; the hwmon* index is not stable across reboots, so match on the device path
         "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
         "input-filename": "temp1_input",
         "interval": 1,
         "critical-threshold": 85,
-        "format": "{temperatureC}°C <span color=\"#000000\">󰔏</span>",
+        "format": "{temperatureC}°C <span color=\"#E95678\">󰔏</span>",
         "tooltip-format": "CPU: {temperatureC}°C ({temperatureF}°F)",
     },
+    // Iconos con color propio (paleta Horizon); el texto lo colorea style.css
     "memory": {
-        "format": "{used:0.1f}/{total:0.1f} GiB <span color=\"#000000\"> </span>",
+        "cursor": true,
+        "format": "{used:0.1f}/{total:0.1f} GiB <span color=\"#B877DB\"> </span>",
         "interval": 1,
     },
     "network": {
+        "cursor": true,
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{signalStrength}% <span color=\"#000000\">󰖩</span>",
-        "format-ethernet": "{ifname} 󰈁",
+        "format-wifi": "{signalStrength}% <span color=\"#29D398\">󰖩</span>",
+        "format-ethernet": "{ifname} <span color=\"#29D398\">󰈁</span>",
         "tooltip-format": "{ifname} via {gwaddr}",
         "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "󰖪",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "disk": {
+        "cursor": true,
         "interval": 30,
-        "format": "{percentage_used}%  ",
+        "unit": "GiB",
+        "format": "{specific_used:0.1f}/{specific_total:0.1f} GiB <span color=\"#FAB795\"> </span>",
         "path": "/",
         "tooltip-format": "{used} de {total} usados ({percentage_used}%)",
         "on-click": "nemo"
     },
     "pulseaudio": {
+        "cursor": true,
         "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon}<span color=\"#000000\">󰂯</span>",
+        "format": "{volume}% <span color=\"#EE64AC\">{icon}</span>",
+        "format-bluetooth": "{volume}% <span color=\"#EE64AC\">{icon}</span><span size=\"9pt\"> </span><span color=\"#4D9DFF\">󰂯</span>",
         "format-bluetooth-muted": "󰟎 {icon}",
         "format-muted": " {format_source}",
         "format-icons": {

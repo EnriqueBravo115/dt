@@ -1,0 +1,2 @@
+# Sin carpeta de escritorio: apunta a $HOME para que Nemo no cree ~/Desktop
+XDG_DESKTOP_DIR="$HOME/"

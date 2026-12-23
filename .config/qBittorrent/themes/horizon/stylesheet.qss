@@ -1,0 +1,21 @@
+/* Tema Horizon */
+QMenuBar, QMenu, QToolBar, QStatusBar { background-color: #232530; color: #D5D8DA; }
+QMenuBar::item { background: transparent; padding: 4px 8px; }
+QMenuBar::item:selected { background-color: #2E303E; color: #F09383; }
+QMenu { border: 1px solid #6C6F93; }
+QMenu::item:selected { background-color: #2E303E; color: #F09383; }
+QMenu::item:disabled { color: #6C6F93; }
+QMenu::separator { height: 1px; background: #2E303E; }
+QToolBar { border: none; }
+QToolButton { background: transparent; border: none; padding: 4px; }
+QToolButton:hover { background-color: #2E303E; }
+QHeaderView::section { background-color: #232530; color: #6C6F93; border: none; border-right: 1px solid #2E303E; padding: 4px; }
+QLineEdit { background-color: #1C1E26; color: #D5D8DA; border: 1px solid #2E303E; padding: 3px; }
+QLineEdit:focus { border-color: #A2A6F2; }
+QTabWidget::pane { border: 1px solid #2E303E; }
+QTabBar::tab { background-color: #232530; color: #6C6F93; padding: 6px 12px; border: none; }
+QTabBar::tab:hover { color: #F09383; }
+QTabBar::tab:selected { color: #D5D8DA; border-bottom: 2px solid #A2A6F2; }
+QSplitter::handle { background-color: #2E303E; }
+QToolTip { background-color: #232530; color: #D5D8DA; border: 1px solid #6C6F93; }
+QAbstractItemView { background-color: #1C1E26; alternate-background-color: #232530; selection-background-color: #A2A6F2; selection-color: #1C1E26; }

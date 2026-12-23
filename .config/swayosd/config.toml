@@ -1,0 +1,7 @@
+[server]
+show_percentage = true
+top_margin = 0.5
+max_volume = 100
+min_brightness = 5
+keyboard_backlight = true
+duration = 1500

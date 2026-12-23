@@ -1,0 +1,24 @@
+# Todas las notificaciones desaparecen a los 10 segundos (en milisegundos)
+default-timeout=10000
+# Ignora la duración que pida cada app, para que valga también con las que
+# piden quedarse fijas
+ignore-timeout=1
+
+# Tema Horizon
+font=Iosevka Nerd Font 13
+background-color=#232530
+text-color=#D5D8DA
+border-color=#A2A6F2
+border-size=3
+border-radius=0
+progress-color=over #2E303E
+padding=12
+margin=0,0,10
+outer-margin=25
+width=400
+
+[urgency=low]
+border-color=#6C6F93
+
+[urgency=critical]
+border-color=#E95678

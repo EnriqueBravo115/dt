@@ -1,0 +1,12 @@
+/* Tema Horizon: los colores salen de color.ini */
+
+/* Hover en naranja, como en Waybar */
+a:hover,
+.main-trackList-rowTitle:hover {
+    color: var(--spice-button-active) !important;
+}
+
+::selection {
+    background-color: var(--spice-button);
+    color: var(--spice-main);
+}

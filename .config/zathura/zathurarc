@@ -1,6 +1,20 @@
 set selection-clipboard clipboard
 set recolor   
-set recolor-lightcolor \#2e3440
-set recolor-darkcolor \#06DFE0
+set recolor-lightcolor \#1C1E26
+set recolor-darkcolor \#59E1E3
 set recolor-keephue
-set default-bg \#2e3440
+set default-bg \#1C1E26
+set statusbar-bg \#232530
+set statusbar-fg \#D5D8DA
+set inputbar-bg \#232530
+set inputbar-fg \#D5D8DA
+set completion-bg \#232530
+set completion-fg \#D5D8DA
+set completion-highlight-bg \#A2A6F2
+set completion-highlight-fg \#1C1E26
+set notification-bg \#232530
+set notification-fg \#D5D8DA
+set notification-error-bg \#232530
+set notification-error-fg \#E95678
+set notification-warning-bg \#232530
+set notification-warning-fg \#FAB795

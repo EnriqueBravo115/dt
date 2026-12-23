@@ -1,5 +1,5 @@
-theme = Nord
-background-opacity = 0.85
+theme = Horizon
+background = #232530
 font-family = "Agave Nerd Font"
 font-size = 25
 confirm-close-surface = false

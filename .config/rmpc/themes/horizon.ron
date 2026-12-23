@@ -1,0 +1,251 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    default_album_art_path: None,
+    format_tag_separator: " | ",
+    browser_column_widths: [20, 38, 42],
+    background_color: None,
+    text_color: "#d5d8da",
+    header_background_color: None,
+    modal_background_color: None,
+    modal_backdrop: false,
+    preview_label_style: (fg: "#25b0bc"),
+    preview_metadata_group_style: (fg: "#fab795", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#f09383", modifiers: "Bold"),
+    current_item_style: (fg: "#1c1e26", bg: "#f09383", modifiers: "Bold"),
+    borders_style: (fg: "#6c6f93"),
+    highlight_border_style: (fg: "#b877db"),
+    symbols: (
+        song: "󰝚",
+        dir: "",
+        playlist: "󰲸",
+        marker: "",
+        ellipsis: "…",
+        song_style: None,
+        dir_style: None,
+        playlist_style: None,
+    ),
+    level_styles: (
+        info: (fg: "#f09383"),
+        warn: (fg: "#fab795"),
+        error: (fg: "#e95678"),
+        debug: (fg: "#29d398"),
+        trace: (fg: "#b877db"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", "█", "█"],
+        track_style: (fg: "#2e303e"),
+        elapsed_style: (fg: "#f09383"),
+        thumb_style: (fg: "#f09383"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#6c6f93"),
+        ends_style: (fg: "#d5d8da"),
+        thumb_style: (fg: "#f09383"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#1c1e26", bg: "#f09383"),
+        inactive_style: (fg: "#d5d8da"),
+    ),
+    lyrics: (
+        timestamp: false
+    ),
+    cava: (
+        bg_color: None,
+        bar_width: 2,
+        bar_spacing: 2,
+        orientation: Bottom,
+        bar_symbols: ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'],
+        inverted_bar_symbols: ['▔', '🮂', '🮃', '▀', '🮄', '🮅', '🮆', '█'],
+        bar_color: Gradient({
+              0: "#b877db",
+             35: "#e95678",
+             65: "#f09383",
+            100: "#fab795",
+        }),
+    ),
+    browser_song_format: [
+        (
+            kind: Group([
+                (kind: Property(Track)),
+                (kind: Text(" ")),
+            ])
+        ),
+        (
+            kind: Group([
+                (kind: Property(Artist)),
+                (kind: Text(" - ")),
+                (kind: Property(Title)),
+            ]),
+            default: (kind: Property(Filename))
+        ),
+    ],
+    song_table_format: [
+        (
+            prop: (kind: Property(Artist), default: (kind: Text("Unknown"))),
+            label_prop: (kind: Text("Artist")),
+            width: "22%",
+        ),
+        (
+            prop: (kind: Property(Title), default: (kind: Text("Unknown"))),
+            label_prop: (kind: Text("Title")),
+            width: "40%",
+        ),
+        (
+            prop: (kind: Property(Album), default: (kind: Text("Unknown Album"))),
+            label_prop: (kind: Text("Album")),
+            width: "30%",
+        ),
+        (
+            prop: (kind: Property(Duration), default: (kind: Text("-"))),
+            label_prop: (kind: Text("Len")),
+            width: "8%",
+            alignment: Right,
+        ),
+    ],
+    layout: Split(
+        direction: Vertical,
+        panes: [
+            // ── header ────────────────────────────────────────────
+            (
+                size: "4",
+                borders: "ALL", border_symbols: Rounded,
+                pane: Split(
+                    direction: Horizontal,
+                    panes: [
+                        (size: "30", borders: "RIGHT", pane: Component("header_left")),
+                        (size: "100%", pane: Component("header_center")),
+                        (size: "30", borders: "LEFT", pane: Component("header_right")),
+                    ]
+                )
+            ),
+            (size: "1", pane: Pane(Empty())),
+            // ── tabs ──────────────────────────────────────────────
+            (
+                size: "3",
+                borders: "ALL", border_symbols: Rounded,
+                pane: Pane(Tabs),
+            ),
+            (size: "1", pane: Pane(Empty())),
+            // ── content ───────────────────────────────────────────
+            (
+                size: "100%",
+                pane: Pane(TabContent),
+            ),
+            (size: "1", pane: Pane(Empty())),
+            // ── progress ──────────────────────────────────────────
+            (
+                size: "3",
+                borders: "ALL", border_symbols: Rounded,
+                pane: Component("progress_bar"),
+            ),
+        ],
+    ),
+    components: {
+        "state": Pane(Property(
+            content: [
+                (kind: Text("["), style: (fg: "#fab795")),
+                (kind: Property(Status(StateV2(playing_label: "Playing", paused_label: "Paused", stopped_label: "Stopped"))), style: (fg: "#fab795")),
+                (kind: Text("]"), style: (fg: "#fab795")),
+            ], align: Left,
+        )),
+        "elapsed_and_bitrate": Pane(Property(
+            content: [
+                (kind: Property(Status(Elapsed))),
+                (kind: Text(" / ")),
+                (kind: Property(Status(Duration))),
+                (kind: Group([
+                    (kind: Text(" (")),
+                    (kind: Property(Status(Bitrate))),
+                    (kind: Text(" kbps)")),
+                ])),
+            ],
+            align: Left,
+        )),
+        "title": Pane(Property(
+            content: [
+                (kind: Property(Song(Title)), style: (modifiers: "Bold"),
+                    default: (kind: Text("No Song"), style: (modifiers: "Bold"))),
+            ], align: Center, scroll_speed: 1
+        )),
+        "artist_and_album": Pane(Property(
+            content: [
+                (kind: Property(Song(Artist)), style: (fg: "#fab795"),
+                    default: (kind: Text("Unknown"), style: (fg: "#fab795"))),
+                (kind: Text(" - ")),
+                (kind: Property(Song(Album)), default: (kind: Text("Unknown Album"))),
+            ], align: Center, scroll_speed: 1
+        )),
+        "volume": Split(
+            direction: Horizontal,
+            panes: [
+                (size: "1", pane: Pane(Empty())),
+                (size: "8", pane: Pane(Property(content: [(kind: Text("Volume:"), style: (fg: "#f09383", modifiers: "Bold"))]))),
+                (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (filled: "▄", thumb: "▆", track: " "))))),
+                (size: "5", pane: Pane(Property(content: [
+                    (kind: Property(Status(Volume)), style: (fg: "#f09383", modifiers: "Bold")),
+                    (kind: Text("%"), style: (fg: "#f09383", modifiers: "Bold")),
+                ], align: Right))),
+            ]
+        ),
+        "states": Pane(Property(content: [
+                (kind: Property(Status(RepeatV2(
+                    on_label: "󰑖 ", off_label: "󰑗 ",
+                    on_style: (fg: "#f09383"), off_style: (fg: "#6c6f93"),
+                )))),
+                (kind: Property(Status(RandomV2(
+                    on_label: "󰒟 ", off_label: "󰒞 ",
+                    on_style: (fg: "#f09383"), off_style: (fg: "#6c6f93"),
+                )))),
+                (kind: Property(Status(SingleV2(
+                    on_label: "󰑘 ", off_label: "󰑘 ", oneshot_label: "󰑘 ",
+                    on_style: (fg: "#f09383"), off_style: (fg: "#6c6f93"), oneshot_style: (fg: "#b877db"),
+                )))),
+                (kind: Property(Status(ConsumeV2(
+                    on_label: "󰮯", off_label: "󰮯", oneshot_label: "󰮯",
+                    on_style: (fg: "#f09383"), off_style: (fg: "#6c6f93"), oneshot_style: (fg: "#b877db"),
+                )))),
+            ],
+            align: Right
+        )),
+        "header_left": Split(
+            direction: Vertical,
+            panes: [
+                (size: "1", pane: Component("state")),
+                (size: "1", pane: Component("elapsed_and_bitrate")),
+            ]
+        ),
+        "header_center": Split(
+            direction: Vertical,
+            panes: [
+                (size: "1", pane: Component("title")),
+                (size: "1", pane: Component("artist_and_album")),
+            ]
+        ),
+        "header_right": Split(
+            direction: Vertical,
+            panes: [
+                (size: "1", pane: Component("volume")),
+                (size: "1", pane: Component("states")),
+            ]
+        ),
+        "progress_bar": Split(
+            direction: Horizontal,
+            panes: [
+                (size: "3", pane: Pane(Property(content: [
+                    (kind: Property(Status(StateV2(playing_label: " ▶", paused_label: " ⏸", stopped_label: " ■"))), style: (fg: "#f09383")),
+                ]))),
+                (size: "100%", pane: Pane(ProgressBar)),
+                (size: "16", pane: Pane(Property(content: [
+                    (kind: Property(Status(Elapsed))),
+                    (kind: Text(" / ")),
+                    (kind: Property(Status(Duration))),
+                    (kind: Text(" ")),
+                ], align: Right))),
+            ]
+        ),
+    },
+)
